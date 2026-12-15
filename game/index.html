@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Tales — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='11' cy='16' r='9' fill='%23ffd23f'/%3E%3Ccircle cx='21' cy='16' r='9' fill='%231b998b' fill-opacity='0.75'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true">◐</span>
+      <div>
+        <h1 id="game-title">Twin Tales</h1>
+        <p id="game-subtitle">Spot the difference · four storybook scenes</p>
+      </div>
+    </div>
+    <div id="scene-chip">
+      <span id="scene-chip-label">Scene</span>
+      <strong id="stat-level">1 · Sunny Garden</strong>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <strong id="stat-remaining">8</strong>
+      <span id="stat-found" class="hud-sub">found 0 of 8</span>
+      <div id="pips" aria-hidden="true"></div>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Time</span>
+      <strong id="stat-time">0:00</strong>
+      <span class="hud-sub">faster = bigger bonus</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Score</span>
+      <strong id="stat-score">0</strong>
+      <span class="hud-sub" id="stat-score-sub">+100 per find</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Guesses</span>
+      <strong id="stat-guesses">♥♥♥♥♥</strong>
+      <span class="hud-sub" id="stat-mistakes">no mistakes yet</span>
+    </div>
+    <div class="hud-card">
+      <span class="hud-label">Hints</span>
+      <strong id="stat-hints">✦✦✦</strong>
+      <span class="hud-sub">3 per scene</span>
+    </div>
+    <div id="hud-actions">
+      <button id="btn-hint" type="button">✦ Hint <kbd>H</kbd></button>
+      <button id="btn-magnifier" type="button" aria-pressed="false">🔍 Zoom <kbd>Z</kbd></button>
+      <button id="btn-pause" type="button">⏸ Pause <kbd>P</kbd></button>
+      <button id="btn-restart" type="button">↺ Restart <kbd>R</kbd></button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound <kbd>M</kbd></button>
+      <button id="btn-menu" type="button">☰ Scenes</button>
+    </div>
+  </section>
+
+  <div id="progress-wrap" aria-hidden="true"><div id="progress-bar"></div></div>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left-wrap">
+      <canvas id="panel-left" width="640" height="480" tabindex="0" aria-label="Left picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption><span class="panel-tag">Picture A</span><span class="panel-note">click either picture</span></figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true"><span>vs</span></div>
+    <figure class="panel" id="panel-right-wrap">
+      <canvas id="panel-right" width="640" height="480" tabindex="0" aria-label="Right picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption><span class="panel-tag">Picture B</span><span class="panel-note">Tab switches keyboard picture</span></figcaption>
+    </figure>
+    <canvas id="confetti" width="1280" height="720" aria-hidden="true"></canvas>
+  </main>
+
+  <p id="message" role="status">Find every difference between the two pictures. Click a spot on either picture to mark it.</p>
+
+  <footer id="helpbar">
+    <span><kbd>←↑↓→</kbd>/<kbd>WASD</kbd> move ring</span>
+    <span><kbd>Enter</kbd> mark</span>
+    <span><kbd>Tab</kbd> switch picture</span>
+    <span><kbd>H</kbd> hint</span>
+    <span><kbd>Z</kbd> zoom</span>
+    <span><kbd>P</kbd> pause</span>
+    <span><kbd>R</kbd> restart</span>
+    <span><kbd>M</kbd> sound</span>
+  </footer>
+
+  <div id="overlay">
+    <div id="overlay-card">
+      <p id="overlay-kicker">A storybook hunt in four scenes</p>
+      <h2 id="overlay-title">Twin Tales</h2>
+      <p id="overlay-body">Two pictures that look the same — almost. Hunt down every planted difference: a missing apple, a lamp that went out, a cat that blinked. Mark them all before your guesses run out.</p>
+      <div id="scene-cards"></div>
+      <div id="difficulty-row" role="group" aria-label="Difficulty">
+        <button id="diff-casual" type="button" class="diff-btn selected">🌿 Casual<span>5 guesses · 3 hints · gentle marks</span></button>
+        <button id="diff-sharp" type="button" class="diff-btn">🦉 Sharp<span>3 guesses · 2 hints · tighter marks · ×1.5 score</span></button>
+      </div>
+      <div id="overlay-actions">
+        <button id="overlay-primary" type="button">▶ Play scene 1</button>
+        <button id="overlay-secondary" type="button" hidden>Replay scene</button>
+      </div>
+      <p id="overlay-foot">Mouse or keyboard · works offline · no downloads</p>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
